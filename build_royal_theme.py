@@ -1,26 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 Generator for Royal Hindu Wedding Website (Hindi & Sanskrit)
-- NO MARATHI (zero words, zero Marathi grammar, zero letter ळ)
-- PURE HINDI & VEDIC SANSKRIT (शुद्ध हिन्दी एवं वैदिक संस्कृत)
-- 4455-like standard digits (19, 2027, 09:30 AM, 11:15 AM, etc.)
-- Restored 3D Zareqia-style vintage envelope with unsealing crackle
-- 4 Touch Sliders:
-  1. A Timeless Romance | हमारी प्रेमकथा
-  2. Sacred Traditions | हमारे मांगलिक संस्कार (Full Hindu Rituals in Hindi)
-  3. Itinerary & Timeline | विवाह कार्यक्रम पत्रिका
-  4. Attire & Styling Guide | पारंपरिक परिधान निर्देशिका
-- Dark brownish-red & dark reddish-purple palette
-- Shehnai & Tanpura Web Audio API synthesizer
-- Lightbox photo moments
-- Venue guide with Google Maps & copy address
-- Closing: ॥ शुभमंगल सावधान ॥
-- RSVP form remains removed
-- Zero horizontal overflow across all viewports
+Synchronized with production index.html and Wedding Invitation.html.
 """
 
 def generate_website():
-    html = '''<!DOCTYPE html>
+    html = """<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
@@ -29,7 +14,7 @@ def generate_website():
   <meta name="description" content="Royal Hindu Wedding Invitation celebration of Kasandra &amp; Imanule. Saturday, October 19, 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -80,6 +65,7 @@ def generate_website():
       background-color: var(--color-theme-darkest);
       color: var(--color-text-primary);
       overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
     }
 
@@ -88,7 +74,7 @@ def generate_website():
       background: var(--color-theme-bg);
       color: var(--color-text-primary);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -231,18 +217,20 @@ def generate_website():
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--gold-gradient);
       color: var(--color-text-dark);
       font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.5px;
-      padding: 13px 28px;
+      font-size: clamp(0.72rem, 2.5vw, 0.84rem);
+      letter-spacing: 0.4px;
+      padding: clamp(11px, 2.5vw, 13px) clamp(18px, 4vw, 28px);
       border-radius: 999px;
       border: 1px solid var(--color-gold-light);
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
       transition: all 0.35s ease;
       text-transform: uppercase;
+      max-width: 100%;
+      text-align: center;
     }
 
     .btn-gold:hover {
@@ -255,16 +243,18 @@ def generate_website():
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       background: rgba(212, 175, 55, 0.08);
       color: var(--color-gold-light);
       font-weight: 500;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-      padding: 12px 24px;
+      font-size: clamp(0.74rem, 2.5vw, 0.85rem);
+      letter-spacing: 0.4px;
+      padding: clamp(10px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
       border-radius: 999px;
       border: 1px solid var(--color-border-gold);
       transition: all 0.3s ease;
+      max-width: 100%;
+      text-align: center;
     }
 
     .btn-outline-gold:hover {
@@ -339,7 +329,8 @@ def generate_website():
       position: relative;
       width: 100%;
       max-width: 390px;
-      height: 550px;
+      min-height: 548px;
+      height: auto;
       background: #FAF5EA linear-gradient(155deg, #FFFDF9 0%, #F6EEE0 50%, #ECDCC8 100%);
       border-radius: 20px;
       box-shadow: 
@@ -352,16 +343,25 @@ def generate_website():
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 24px 20px 20px;
+      justify-content: flex-start;
+      padding: 24px 20px 44px;
       box-sizing: border-box;
       transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
 
     @media (max-width: 420px) {
+      .envelope-hint-badge {
+        font-size: 10.5px;
+        letter-spacing: 0.8px;
+        padding: 7px 14px;
+        max-width: 100%;
+        text-align: center;
+        line-height: 1.45;
+      }
+
       .vintage-envelope {
-        height: 520px;
-        padding: 20px 16px 16px;
+        min-height: 500px;
+        padding: 18px 16px 52px;
       }
     }
 
@@ -382,12 +382,19 @@ def generate_website():
 
     .envelope-floral-bottom {
       position: absolute;
-      bottom: -10px;
-      right: -10px;
-      width: 190px;
-      opacity: 0.85;
+      bottom: -8px;
+      right: -8px;
+      width: 165px;
+      opacity: 0.78;
       pointer-events: none;
       z-index: 2;
+    }
+
+    @media (max-width: 420px) {
+      .envelope-floral-bottom {
+        width: 135px;
+        opacity: 0.65;
+      }
     }
 
     .envelope-floral-bottom img {
@@ -400,7 +407,7 @@ def generate_website():
     .envelope-face-content {
       position: relative;
       z-index: 4;
-      margin-top: 240px;
+      margin-top: 232px;
       text-align: center;
       color: #2E0B1B;
       width: 100%;
@@ -408,7 +415,7 @@ def generate_website():
 
     @media (max-width: 420px) {
       .envelope-face-content {
-        margin-top: 220px;
+        margin-top: 204px;
       }
     }
 
@@ -483,11 +490,17 @@ def generate_website():
       top: 0;
       left: 0;
       right: 0;
-      height: 165px;
+      height: 154px;
       z-index: 10;
       transform-origin: top center;
       transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
       pointer-events: none;
+    }
+
+    @media (max-width: 420px) {
+      .envelope-flap-top {
+        height: 132px;
+      }
     }
 
     .envelope-flap-top .flap-outer-tri {
@@ -582,12 +595,12 @@ def generate_website():
     /* 3D Wax Seal Positioned at Flap Apex */
     .vintage-wax-seal {
       position: absolute;
-      top: 130px;
+      top: 116px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
@@ -595,6 +608,14 @@ def generate_website():
       justify-content: center;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
       user-select: none;
+    }
+
+    @media (max-width: 420px) {
+      .vintage-wax-seal {
+        top: 96px;
+        width: 64px;
+        height: 64px;
+      }
     }
 
     .vintage-wax-seal:hover {
@@ -702,191 +723,191 @@ def generate_website():
 
     .envelope-3d-scene.unsealed .envelope-inside-card {
       opacity: 1;
-      transform: translateY(-80px);
+      transform: translateY(-20px);
       z-index: 15;
     }
 
-    /* Floating Shehnai Audio Pill */
-    .audio-pill {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 9999;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(34, 6, 19, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--color-border-gold-strong);
-      border-radius: 999px;
-      padding: 7px 15px;
-      color: var(--color-gold-light);
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      transition: all 0.3s ease;
-    }
-
-    .audio-pill:hover {
-      background: rgba(50, 12, 28, 0.95);
-      border-color: var(--color-gold);
-      transform: translateY(-1px);
-    }
-
-    .audio-pill.playing .audio-bars span {
-      animation: audioWave 1s ease infinite alternate;
-    }
-
-    .audio-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .audio-bars span {
-      width: 2px;
-      height: 4px;
-      background: var(--color-gold);
-      border-radius: 1px;
-      display: block;
-    }
-
-    .audio-bars span:nth-child(2) { height: 8px; animation-delay: 0.2s; }
-    .audio-bars span:nth-child(3) { height: 12px; animation-delay: 0.4s; }
-
-    @keyframes audioWave {
-      0% { height: 3px; }
-      100% { height: 12px; }
-    }
-
     /* ==========================================================================
-       3. HERO SECTION
+       3. RESTORED LUXURY HERO COVER (Couple Photo & Royal Crest)
        ========================================================================== */
-    .hero-section {
+    .hero-website-cover {
+      min-height: clamp(640px, 100vh, 960px);
       position: relative;
-      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 100px 20px 60px 20px;
-      background: radial-gradient(circle at center 30%, #350D20 0%, #200613 60%, #15020B 100%);
-      text-align: center;
+      padding: 72px 20px 60px 20px;
+      background: radial-gradient(circle at 50% 40%, #3E1024 0%, #240613 60%, #16020A 100%);
       overflow: hidden;
+      text-align: center;
     }
 
-    .hero-bg-overlay {
+    .hero-bg-media {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
+      z-index: 1;
+      opacity: 0.36;
       pointer-events: none;
     }
 
-    .hero-content {
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      filter: blur(1.5px);
+    }
+
+    .hero-cover-container {
       position: relative;
-      z-index: 2;
-      max-width: 860px;
+      z-index: 3;
+      width: 100%;
+      max-width: 820px;
       margin: 0 auto;
+      text-align: center;
+      background: rgba(34, 6, 19, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--color-border-gold);
+      border-radius: 32px;
+      padding: 48px 36px 42px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 60px rgba(100, 29, 45, 0.4);
     }
 
-    .hero-invocation {
+    @media (max-width: 640px) {
+      .hero-website-cover {
+        padding: 40px 14px;
+      }
+
+      .hero-cover-container {
+        padding: 32px 14px 28px;
+        border-radius: 22px;
+      }
+    }
+
+    .hero-crest-badge {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-invoc-mr {
       font-family: var(--font-devanagari);
-      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 700;
       color: var(--color-gold-light);
-      margin-bottom: 8px;
-      letter-spacing: 1.5px;
-      font-weight: 600;
-    }
-
-    .hero-auspicious {
-      font-family: var(--font-devanagari);
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      color: var(--color-gold);
-      margin-bottom: 18px;
       letter-spacing: 2px;
-      font-weight: 700;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.8rem, 7.5vw, 5.6rem);
-      line-height: 1.08;
+    .hero-auspicious-mr {
+      font-family: var(--font-devanagari);
+      font-size: clamp(1.4rem, 3.2vw, 2.1rem);
       font-weight: 700;
+      color: var(--color-gold);
+      letter-spacing: 2px;
       margin-bottom: 12px;
-      letter-spacing: 0.5px;
     }
 
-    .hero-subtitle {
-      font-size: clamp(0.92rem, 2vw, 1.15rem);
-      color: var(--color-text-secondary);
+    .hero-couple-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 1px;
+      margin: 6px 0 10px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-couple-title span.amp {
+      font-family: var(--font-serif);
       font-style: italic;
-      margin-bottom: 24px;
+      color: var(--color-gold);
+      margin: 0 8px;
     }
 
-    .hero-badge-wrap {
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: var(--color-text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .hero-date-venue-capsule {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      padding: 10px 24px;
-      background: rgba(50, 12, 28, 0.7);
-      border: 1px solid var(--color-border-gold-strong);
-      border-radius: 999px;
-      margin-bottom: 34px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .hero-badge-item {
-      font-size: 0.88rem;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(25, 5, 12, 0.85);
+      border: 1px solid var(--color-border-gold);
+      padding: 9px 20px;
+      border-radius: 9999px;
+      font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+      letter-spacing: 0.8px;
+      font-weight: 600;
       color: var(--color-gold-light);
-      font-weight: 500;
-    }
-
-    .hero-badge-divider {
-      color: var(--color-border-gold-strong);
+      margin: 0 auto 26px;
+      max-width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     }
 
     /* Live Countdown with Pure Hindi */
     .countdown-wrap {
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin: 0 auto 36px auto;
+      margin: 0 auto 32px auto;
       max-width: 480px;
+      width: 100%;
     }
 
     @media (max-width: 480px) {
       .countdown-wrap {
-        gap: 8px;
+        gap: 6px;
       }
     }
 
     .countdown-card {
-      flex: 1;
       background: var(--card-gradient);
       border: 1px solid var(--color-border-gold);
       border-radius: 12px;
-      padding: 14px 8px;
+      padding: clamp(10px, 2.5vw, 14px) 4px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-      min-width: 68px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .countdown-val {
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-family: 'Cinzel', 'Playfair Display', 'DM Sans', Georgia, serif;
+      font-size: clamp(1.35rem, 4.2vw, 2.45rem);
       color: var(--color-gold-light);
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.1;
       margin-bottom: 4px;
+      font-variant-numeric: lining-nums tabular-nums;
+      -webkit-font-feature-settings: "lnum" 1, "tnum" 1, "calt" 0, "liga" 0;
+      font-feature-settings: "lnum" 1, "tnum" 1, "calt" 0, "liga" 0;
+      letter-spacing: 0.5px;
+      display: block;
+      text-align: center;
     }
 
     .countdown-lbl {
-      font-size: 0.68rem;
-      letter-spacing: 1.5px;
+      font-size: clamp(0.48rem, 1.55vw, 0.68rem);
+      letter-spacing: clamp(0.1px, 0.2vw, 1.3px);
       text-transform: uppercase;
       color: var(--color-text-muted);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -919,17 +940,21 @@ def generate_website():
     }
 
     .ganesh-diya {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
     }
 
     .ganesh-main-img {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.4));
+      width: 92px;
+      height: 104px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--color-border-gold-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.15);
     }
 
     .ganesh-shloka {
@@ -964,14 +989,24 @@ def generate_website():
       width: 100%;
       position: relative;
       border-radius: 16px;
-      padding: 10px 0;
+      padding: 12px 2px;
     }
 
     .slider-track {
       display: flex;
-      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
       will-change: transform;
       gap: 20px;
+      cursor: grab;
+    }
+
+    .slider-track.dragging {
+      cursor: grabbing;
+    }
+
+    .slider-track img {
+      -webkit-user-drag: none;
+      user-select: none;
     }
 
     .slider-slide {
@@ -990,69 +1025,6 @@ def generate_website():
       .slider-slide {
         flex: 0 0 calc(33.333% - 13.333px);
       }
-    }
-
-    /* Slider Controls */
-    .slider-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 28px;
-      gap: 16px;
-    }
-
-    .slider-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .slider-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(212, 175, 55, 0.25);
-      border: 1px solid var(--color-border-gold);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .slider-dot.active {
-      width: 26px;
-      border-radius: 999px;
-      background: var(--gold-gradient);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-    }
-
-    .slider-nav-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(50, 12, 28, 0.8);
-      border: 1px solid var(--color-border-gold);
-      color: var(--color-gold-light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .slider-nav-btn:hover {
-      background: var(--gold-gradient);
-      color: var(--color-text-dark);
-      border-color: var(--color-gold-light);
-      transform: scale(1.06);
-    }
-
-    .slider-nav-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-      transform: none;
     }
 
     /* ==========================================================================
@@ -1184,10 +1156,14 @@ def generate_website():
     }
 
     .ritual-icon-img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--color-border-gold);
+      background: rgba(22, 2, 10, 0.8);
+      padding: 2px;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.28));
     }
 
     .ritual-title-hi {
@@ -1385,61 +1361,6 @@ def generate_website():
       color: var(--color-text-secondary);
     }
 
-    /* Guest Color Palette Swatches */
-    .palette-box {
-      margin-top: 40px;
-      background: var(--card-gradient);
-      border: 1px solid var(--color-border-gold);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      max-width: 780px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .palette-title {
-      font-family: var(--font-devanagari);
-      font-size: 1.15rem;
-      color: var(--color-gold-light);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .palette-sub {
-      font-size: 0.85rem;
-      color: var(--color-text-muted);
-      margin-bottom: 18px;
-    }
-
-    .swatches-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .swatch-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .swatch-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--color-border-gold-strong);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .swatch-name {
-      font-size: 0.72rem;
-      color: var(--color-text-secondary);
-      font-weight: 500;
-    }
-
     /* ==========================================================================
        10. PHOTO MOMENTS & LIGHTBOX MODAL
        ========================================================================== */
@@ -1571,14 +1492,17 @@ def generate_website():
 
     .venue-img-wrap {
       width: 100%;
-      height: 280px;
+      height: 300px;
       position: relative;
+      overflow: hidden;
     }
 
     .venue-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.04);
     }
 
     .venue-content {
@@ -1617,11 +1541,13 @@ def generate_website():
     }
 
     .closing-ganesh {
-      width: 60px;
-      height: 60px;
+      width: 66px;
+      height: 76px;
       margin: 0 auto 16px auto;
-      object-fit: contain;
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--color-border-gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
 
     .closing-shubhmangal {
@@ -1692,16 +1618,6 @@ def generate_website():
 </head>
 
 <body>
-
-  <!-- Floating Audio Soundwave Capsule -->
-  <button type="button" class="audio-pill" id="audioToggleBtn" title="शहनाई एवं तानपुरा">
-    <div class="audio-bars">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <span id="audioLabel">शहनाई एवं तानपुरा</span>
-  </button>
 
   <!-- ==========================================================================
        1. 3D VINTAGE ENVELOPE (Pure Hindi & Sanskrit)
@@ -1782,11 +1698,15 @@ def generate_website():
       </div>
 
       <!-- Bottom Envelope Actions Bar -->
-      <div style="text-align: center; margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div style="text-align: center; margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%;">
         <button type="button" class="btn-gold" id="btnEnvelopeOpen">
-          ✉️ निमंत्रण पत्रिका खोलें • Open Invitation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>निमंत्रण पत्रिका खोलें • Open Invitation</span>
         </button>
-        <button type="button" class="btn-outline-gold" style="padding: 7px 20px; font-size: 0.8rem;" id="btnEnvelopeSkip">
+        <button type="button" class="btn-outline-gold" style="padding: 8px 20px; font-size: 0.8rem;" id="btnEnvelopeSkip">
           सीधे वेबसाइट पर जाएं • Skip to Website &rarr;
         </button>
       </div>
@@ -1795,24 +1715,39 @@ def generate_website():
   </div>
 
   <!-- ==========================================================================
-       2. HERO SECTION
+       2. HERO SECTION (Luxury Couple Cover & Royal Crest)
        ========================================================================== -->
-  <section class="hero-section" id="hero">
-    <div class="hero-bg-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-invocation">॥ श्री गणेशाय नमः ॥</div>
-      <div class="hero-auspicious">॥ शुभ विवाह ॥</div>
-      
-      <h1 class="hero-title gold-gradient-text">Kasandra &amp; Imanule</h1>
-      <p class="hero-subtitle">Two families, one beautiful beginning. • दो आत्माओं का पावन मिलन</p>
+  <section class="hero-website-cover" id="hero">
+    <!-- Couple Background Photo with ambient luxury overlay -->
+    <div class="hero-bg-media">
+      <img src="images/hero_couple.jpg" alt="Kasandra &amp; Imanule">
+    </div>
 
-      <div class="hero-badge-wrap">
-        <span class="hero-badge-item">शनिवार, 19 अक्टूबर 2027</span>
-        <span class="hero-badge-divider">✦</span>
-        <span class="hero-badge-item">The White Church, 125 Rd</span>
+    <div class="hero-cover-container">
+      <!-- Royal Gold Wedding Crest Badge -->
+      <div class="hero-crest-badge">
+        <img src="images/wedding_crest.svg" alt="Royal Crest" style="width: 100%; height: 100%;">
       </div>
 
-      <!-- Live Countdown with Pure Hindi Labels -->
+      <div class="hero-invoc-mr">॥ श्री गणेशाय नमः ॥</div>
+      <div class="hero-auspicious-mr">॥ शुभ विवाह ॥</div>
+      
+      <h1 class="hero-couple-title">
+        Kasandra <span class="amp">&amp;</span> Imanule
+      </h1>
+      <div class="hero-tagline">Two families, one beautiful beginning. • दो आत्माओं का पावन मिलन</div>
+
+      <div class="hero-date-venue-capsule">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-gold); flex-shrink: 0;">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>शनिवार, 19 अक्टूबर 2027 &bull; The White Church, 125 Rd</span>
+      </div>
+
+      <!-- Live Countdown with Standard Numerals -->
       <div class="countdown-wrap" id="countdown">
         <div class="countdown-card">
           <div class="countdown-val" id="cdDays">00</div>
@@ -1952,12 +1887,6 @@ def generate_website():
           </div>
         </div>
 
-        <!-- Slider Controls -->
-        <div class="slider-controls">
-          <button type="button" class="slider-nav-btn prev" aria-label="पिछला / Previous">&larr;</button>
-          <div class="slider-dots"></div>
-          <button type="button" class="slider-nav-btn next" aria-label="अगला / Next">&rarr;</button>
-        </div>
       </div>
     </div>
   </section>
@@ -2060,7 +1989,7 @@ def generate_website():
               <div class="ritual-card">
                 <div class="ritual-header-row">
                   <span class="ritual-step-badge">6</span>
-                  <img src="images/dance.png" alt="वरयात्रा स्वागत" class="ritual-icon-img">
+                  <img src="images/gallery1.png" alt="वरयात्रा स्वागत" class="ritual-icon-img">
                 </div>
                 <div class="ritual-title-hi">वरयात्रा एवं भव्य बारात स्वागत</div>
                 <div class="ritual-title-en">Varat &amp; Baraat Swagat</div>
@@ -2163,12 +2092,6 @@ def generate_website():
           </div>
         </div>
 
-        <!-- Slider Controls -->
-        <div class="slider-controls">
-          <button type="button" class="slider-nav-btn prev" aria-label="पिछला / Previous">&larr;</button>
-          <div class="slider-dots"></div>
-          <button type="button" class="slider-nav-btn next" aria-label="अगला / Next">&rarr;</button>
-        </div>
       </div>
     </div>
   </section>
@@ -2274,12 +2197,6 @@ def generate_website():
           </div>
         </div>
 
-        <!-- Slider Controls -->
-        <div class="slider-controls">
-          <button type="button" class="slider-nav-btn prev" aria-label="पिछला / Previous">&larr;</button>
-          <div class="slider-dots"></div>
-          <button type="button" class="slider-nav-btn next" aria-label="अगला / Next">&rarr;</button>
-        </div>
       </div>
     </div>
   </section>
@@ -2373,40 +2290,6 @@ def generate_website():
           </div>
         </div>
 
-        <!-- Slider Controls -->
-        <div class="slider-controls">
-          <button type="button" class="slider-nav-btn prev" aria-label="पिछला / Previous">&larr;</button>
-          <div class="slider-dots"></div>
-          <button type="button" class="slider-nav-btn next" aria-label="अगला / Next">&rarr;</button>
-        </div>
-      </div>
-
-      <!-- Color Palette Swatches -->
-      <div class="palette-box">
-        <div class="palette-title">शुभ रंग-संयोजन • Auspicious Wedding Palette</div>
-        <p class="palette-sub">अतिथियों के लिए सुझाई गई पारंपरिक शुभ रंग-योजना</p>
-        <div class="swatches-row">
-          <div class="swatch-item">
-            <div class="swatch-circle" style="background: #641D2D;"></div>
-            <span class="swatch-name">महारानी लाल (Maroon)</span>
-          </div>
-          <div class="swatch-item">
-            <div class="swatch-circle" style="background: #C5A059;"></div>
-            <span class="swatch-name">जरी सुवर्ण (Gold)</span>
-          </div>
-          <div class="swatch-item">
-            <div class="swatch-circle" style="background: #255C41;"></div>
-            <span class="swatch-name">पन्ना हरा (Emerald)</span>
-          </div>
-          <div class="swatch-item">
-            <div class="swatch-circle" style="background: #4A154B;"></div>
-            <span class="swatch-name">राजसी जामुनी (Purple)</span>
-          </div>
-          <div class="swatch-item">
-            <div class="swatch-circle" style="background: #E5A93C;"></div>
-            <span class="swatch-name">हल्दी पीला (Haldi)</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -2425,31 +2308,31 @@ def generate_website():
       </div>
 
       <div class="gallery-grid">
-        <div class="gallery-item" onclick="openLightbox('images/engagement-bg.png', 'शुभ सगाई समारोह • The Engagement Union')">
-          <img src="images/engagement-bg.png" alt="शुभ सगाई" loading="lazy">
+        <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox('images/rings.jpg', 'शुभ सगाई समारोह • वाग्दान')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('images/rings.jpg', 'शुभ सगाई समारोह • वाग्दान');}">
+          <img src="images/rings.jpg" alt="शुभ सगाई" loading="lazy">
           <div class="gallery-hover-overlay">
             <div class="gallery-caption-text">शुभ सगाई समारोह (वाग्दान)</div>
           </div>
         </div>
 
-        <div class="gallery-item" onclick="openLightbox('images/gallery_1.jpg', 'हल्दी का शुभ रंग • Haldi Auspices')">
-          <img src="images/gallery_1.jpg" alt="हल्दी उत्सव" loading="lazy">
+        <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox('images/jaymala.png', 'वरमाला एवं मंगल बंधन • Sacred Union')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('images/jaymala.png', 'वरमाला एवं मंगल बंधन • Sacred Union');}">
+          <img src="images/jaymala.png" alt="वरमाला एवं मंगल बंधन" loading="lazy" style="object-position: top center;">
           <div class="gallery-hover-overlay">
-            <div class="gallery-caption-text">हल्दी का शुभ रंग और उल्लास</div>
+            <div class="gallery-caption-text">वरमाला एवं मंगल बंधन</div>
           </div>
         </div>
 
-        <div class="gallery-item" onclick="openLightbox('images/mehandi.png', 'शुभ मेहंदी • Henna Blessings')">
+        <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox('images/mehandi.png', 'शुभ मेहंदी • Henna Blessings')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('images/mehandi.png', 'शुभ मेहंदी • Henna Blessings');}">
           <img src="images/mehandi.png" alt="शुभ मेहंदी" loading="lazy">
           <div class="gallery-hover-overlay">
             <div class="gallery-caption-text">शुभ मेहंदी और सखियों का उत्सव</div>
           </div>
         </div>
 
-        <div class="gallery-item" onclick="openLightbox('images/gallery_3.jpg', 'पावन अक्षता • Sacred Vows')">
-          <img src="images/gallery_3.jpg" alt="विवाह संस्कार" loading="lazy">
+        <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox('images/couple_portrait.jpg', 'पावन पुष्पवर्षा एवं अक्षतारोपण • Sacred Vows')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('images/couple_portrait.jpg', 'पावन पुष्पवर्षा एवं अक्षतारोपण • Sacred Vows');}">
+          <img src="images/couple_portrait.jpg" alt="विवाह संस्कार" loading="lazy" style="object-position: center 22%;">
           <div class="gallery-hover-overlay">
-            <div class="gallery-caption-text">पावन वैदिक विधि और अक्षतारोपण</div>
+            <div class="gallery-caption-text">पावन पुष्पवर्षा एवं अक्षतारोपण</div>
           </div>
         </div>
       </div>
@@ -2480,7 +2363,7 @@ def generate_website():
 
       <div class="venue-card">
         <div class="venue-img-wrap">
-          <img src="images/white_church.jpg" alt="The White Church Venue">
+          <img src="images/location.png" alt="The White Church &amp; Grand Heritage Ballroom">
         </div>
         <div class="venue-content">
           <h3 class="venue-name">The White Church &amp; Grand Ballroom</h3>
@@ -2513,7 +2396,11 @@ def generate_website():
 
       <div class="closing-buttons">
         <button type="button" class="btn-outline-gold" onclick="replayEnvelope()">
-          ✉️ निमंत्रण पुनः देखें (Replay Invitation)
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>निमंत्रण पुनः देखें (Replay Invitation)</span>
         </button>
         <button type="button" class="btn-outline-gold" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
           ▲ शीर्ष पर जाएं (Back to Top)
@@ -2530,11 +2417,11 @@ def generate_website():
   <div class="toast-msg" id="toastMsg">Notification</div>
 
   <!-- ==========================================================================
-       JAVASCRIPT: ENVELOPE UNSEALING, SLIDERS, SHEHNAI AUDIO, CALENDAR, LIGHTBOX
+       JAVASCRIPT: ENVELOPE UNSEALING, SLIDERS, CALENDAR, LIGHTBOX
        ========================================================================== -->
   <script>
     /* ==========================================================================
-       1. 3D VINTAGE ENVELOPE (Pure Hindi / Sanskrit Tooltips & Audio Crackle)
+       1. 3D VINTAGE ENVELOPE (Unsealing Transition & Accessibility)
        ========================================================================== */
     var envelopeOverlay = document.getElementById('envelopeEntranceOverlay');
     var envelopeScene = document.getElementById('envelopeScene');
@@ -2542,45 +2429,24 @@ def generate_website():
     var btnEnvOpen = document.getElementById('btnEnvelopeOpen');
     var btnEnvSkip = document.getElementById('btnEnvelopeSkip');
 
-    function playWaxCrackle() {
-      try {
-        if (!audioCtx) {
-          var AudioContext = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        var t = audioCtx.currentTime;
-        var freqs = [587.33, 880.00, 1174.66, 1760.00];
-        freqs.forEach(function(f, idx) {
-          var osc = audioCtx.createOscillator();
-          var g = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, t + idx * 0.04);
-          g.gain.setValueAtTime(0.001, t + idx * 0.04);
-          g.gain.linearRampToValueAtTime(0.06, t + idx * 0.04 + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.04 + 0.28);
-          osc.connect(g);
-          g.connect(audioCtx.destination);
-          osc.start(t + idx * 0.04);
-          osc.stop(t + idx * 0.04 + 0.3);
-        });
-      } catch (err) {}
-    }
-
     function openWeddingEnvelope() {
       if (!envelopeScene || envelopeScene.classList.contains('unsealed')) return;
-      playWaxCrackle();
       envelopeScene.classList.add('unsealed');
-      setTimeout(function() {
-        playShehnaiAudio();
-      }, 400);
       setTimeout(function() {
         if (envelopeOverlay) envelopeOverlay.classList.add('envelope-dismissed');
         showToast("॥ शुभमंगल सावधान ॥ आपका हार्दिक स्वागत है!");
       }, 950);
     }
 
-    if (waxSealBtn) waxSealBtn.addEventListener('click', openWeddingEnvelope);
+    if (waxSealBtn) {
+      waxSealBtn.addEventListener('click', openWeddingEnvelope);
+      waxSealBtn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openWeddingEnvelope();
+        }
+      });
+    }
     if (btnEnvOpen) btnEnvOpen.addEventListener('click', openWeddingEnvelope);
     if (btnEnvSkip) {
       btnEnvSkip.addEventListener('click', function() {
@@ -2596,23 +2462,24 @@ def generate_website():
 
     /* ==========================================================================
        2. REUSABLE TOUCH-ENABLED SLIDER ENGINE
-       Zero overflow, buttery touch-swipe, arrows & dots
+       Zero overflow, auto-slide, smooth touch-swipe & mouse drag
        ========================================================================== */
     function setupSlider(containerId) {
       var container = document.getElementById(containerId);
       if (!container) return;
 
-      var viewport = container.querySelector('.slider-viewport');
       var track = container.querySelector('.slider-track');
       var slides = container.querySelectorAll('.slider-slide');
-      var prevBtn = container.querySelector('.slider-nav-btn.prev');
-      var nextBtn = container.querySelector('.slider-nav-btn.next');
-      var dotsContainer = container.querySelector('.slider-dots');
+      if (!track || !slides.length) return;
 
       var totalSlides = slides.length;
       var currentIndex = 0;
       var startX = 0;
+      var startY = 0;
       var isDragging = false;
+      var isMouseDown = false;
+      var autoSlideTimer = null;
+      var resumeTimer = null;
 
       function getVisibleCount() {
         var w = window.innerWidth;
@@ -2625,96 +2492,119 @@ def generate_website():
         return Math.max(0, totalSlides - getVisibleCount());
       }
 
-      function createDots() {
-        if (!dotsContainer) return;
-        dotsContainer.innerHTML = '';
-        var maxIdx = getMaxIndex();
-        var dotCount = maxIdx + 1;
-        for (var i = 0; i < dotCount; i++) {
-          var dot = document.createElement('div');
-          dot.className = 'slider-dot' + (i === currentIndex ? ' active' : '');
-          dot.dataset.index = i;
-          dot.addEventListener('click', function() {
-            goToSlide(parseInt(this.dataset.index, 10));
-          });
-          dotsContainer.appendChild(dot);
-        }
-      }
-
       function updateSlider() {
-        var visibleCount = getVisibleCount();
         var maxIndex = getMaxIndex();
         if (currentIndex > maxIndex) currentIndex = maxIndex;
         if (currentIndex < 0) currentIndex = 0;
 
-        var slideWidthPct = 100 / visibleCount;
-        var movePercent = currentIndex * slideWidthPct;
-        
-        track.style.transform = 'translateX(-' + movePercent + '%)';
-
-        if (prevBtn) prevBtn.disabled = (currentIndex === 0);
-        if (nextBtn) nextBtn.disabled = (currentIndex >= maxIndex);
-
-        if (dotsContainer) {
-          var dots = dotsContainer.querySelectorAll('.slider-dot');
-          dots.forEach(function(dot, idx) {
-            dot.classList.toggle('active', idx === currentIndex);
-          });
+        var currentSlide = slides[currentIndex];
+        var firstSlide = slides[0];
+        var offset = 0;
+        if (currentSlide && firstSlide) {
+          offset = currentSlide.offsetLeft - firstSlide.offsetLeft;
         }
+        track.style.transform = 'translateX(-' + offset + 'px)';
       }
 
-      function goToSlide(idx) {
-        currentIndex = idx;
+      function advanceSlide() {
+        var maxIndex = getMaxIndex();
+        if (currentIndex < maxIndex) {
+          currentIndex++;
+        } else {
+          currentIndex = 0;
+        }
         updateSlider();
       }
 
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function() {
-          if (currentIndex > 0) {
-            currentIndex--;
-            updateSlider();
-          }
-        });
+      function startAutoSlide() {
+        stopAutoSlide();
+        if (resumeTimer) {
+          clearTimeout(resumeTimer);
+          resumeTimer = null;
+        }
+        autoSlideTimer = setInterval(advanceSlide, 3500);
       }
 
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function() {
-          if (currentIndex < getMaxIndex()) {
-            currentIndex++;
-            updateSlider();
-          }
-        });
+      function stopAutoSlide() {
+        if (autoSlideTimer) {
+          clearInterval(autoSlideTimer);
+          autoSlideTimer = null;
+        }
       }
 
+      function scheduleResume() {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(startAutoSlide, 2200);
+      }
+
+      startAutoSlide();
+
+      // Pause auto-sliding on touch or hover
+      track.addEventListener('mouseenter', stopAutoSlide);
+      track.addEventListener('mouseleave', function() {
+        if (!isMouseDown) startAutoSlide();
+      });
+
+      // Touch swipe with vertical scroll tolerance
       track.addEventListener('touchstart', function(e) {
-        startX = e.touches[0].clientX;
-        isDragging = true;
+        stopAutoSlide();
+        if (e.touches && e.touches.length > 0) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          isDragging = true;
+        }
       }, { passive: true });
 
       track.addEventListener('touchend', function(e) {
         if (!isDragging) return;
         isDragging = false;
-        var endX = e.changedTouches[0].clientX;
-        var diffX = startX - endX;
-        if (diffX > 45) {
-          if (currentIndex < getMaxIndex()) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          var endX = e.changedTouches[0].clientX;
+          var endY = e.changedTouches[0].clientY;
+          var diffX = startX - endX;
+          var diffY = startY - endY;
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 35) {
+            if (diffX > 0 && currentIndex < getMaxIndex()) {
+              currentIndex++;
+              updateSlider();
+            } else if (diffX < 0 && currentIndex > 0) {
+              currentIndex--;
+              updateSlider();
+            }
+          }
+        }
+        scheduleResume();
+      }, { passive: true });
+
+      // Desktop mouse drag support
+      track.addEventListener('mousedown', function(e) {
+        if (e.target && e.target.closest('button, a')) return;
+        stopAutoSlide();
+        isMouseDown = true;
+        track.classList.add('dragging');
+        startX = e.clientX;
+      });
+
+      window.addEventListener('mouseup', function(e) {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        track.classList.remove('dragging');
+        var diffX = startX - e.clientX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX > 0 && currentIndex < getMaxIndex()) {
             currentIndex++;
             updateSlider();
-          }
-        } else if (diffX < -45) {
-          if (currentIndex > 0) {
+          } else if (diffX < 0 && currentIndex > 0) {
             currentIndex--;
             updateSlider();
           }
         }
-      }, { passive: true });
-
-      window.addEventListener('resize', function() {
-        createDots();
-        updateSlider();
+        scheduleResume();
       });
 
-      createDots();
+      window.addEventListener('resize', updateSlider);
+      window.addEventListener('load', updateSlider);
+
       updateSlider();
     }
 
@@ -2749,80 +2639,7 @@ def generate_website():
     updateCountdown();
 
     /* ==========================================================================
-       4. TRADITIONAL SHEHNAI & TANPURA SYNTHESIZER (Web Audio API)
-       ========================================================================== */
-    var audioCtx = null;
-    var isPlaying = false;
-    var droneOsc1 = null;
-    var droneOsc2 = null;
-    var masterGain = null;
-
-    function initAudioSynth() {
-      if (!audioCtx) {
-        var AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playShehnaiAudio() {
-      try {
-        initAudioSynth();
-        if (isPlaying) return;
-
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        masterGain.connect(audioCtx.destination);
-
-        // Tanpura Drone (Sa & Pa)
-        droneOsc1 = audioCtx.createOscillator();
-        droneOsc1.type = 'triangle';
-        droneOsc1.frequency.setValueAtTime(146.83, audioCtx.currentTime);
-        var droneGain1 = audioCtx.createGain();
-        droneGain1.gain.setValueAtTime(0.4, audioCtx.currentTime);
-        droneOsc1.connect(droneGain1);
-        droneGain1.connect(masterGain);
-        droneOsc1.start();
-
-        droneOsc2 = audioCtx.createOscillator();
-        droneOsc2.type = 'sine';
-        droneOsc2.frequency.setValueAtTime(220.00, audioCtx.currentTime);
-        var droneGain2 = audioCtx.createGain();
-        droneGain2.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        droneOsc2.connect(droneGain2);
-        droneGain2.connect(masterGain);
-        droneOsc2.start();
-
-        isPlaying = true;
-        var btn = document.getElementById('audioToggleBtn');
-        if (btn) btn.classList.add('playing');
-        document.getElementById('audioLabel').innerText = "संगीत चालू • Playing";
-      } catch (e) {
-        console.log("Audio synth note:", e);
-      }
-    }
-
-    function stopShehnaiAudio() {
-      if (droneOsc1) { droneOsc1.stop(); droneOsc1.disconnect(); droneOsc1 = null; }
-      if (droneOsc2) { droneOsc2.stop(); droneOsc2.disconnect(); droneOsc2 = null; }
-      isPlaying = false;
-      var btn = document.getElementById('audioToggleBtn');
-      if (btn) btn.classList.remove('playing');
-      document.getElementById('audioLabel').innerText = "शहनाई एवं तानपुरा";
-    }
-
-    document.getElementById('audioToggleBtn').addEventListener('click', function() {
-      if (isPlaying) {
-        stopShehnaiAudio();
-      } else {
-        playShehnaiAudio();
-      }
-    });
-
-    /* ==========================================================================
-       5. LIGHTBOX MODAL
+       4. LIGHTBOX MODAL
        ========================================================================== */
     function openLightbox(src, caption) {
       var modal = document.getElementById('lightboxModal');
@@ -2843,7 +2660,7 @@ def generate_website():
     });
 
     /* ==========================================================================
-       6. CALENDAR ICS DOWNLOAD & ADDRESS COPY
+       5. CALENDAR ICS DOWNLOAD & ADDRESS COPY
        ========================================================================== */
     function downloadIcs(title, startIso, endIso, location, desc) {
       var ics = "BEGIN:VCALENDAR\\nVERSION:2.0\\nPRODID:-//Kasandra Imanule Hindu Wedding//EN\\n" +
@@ -2868,36 +2685,52 @@ def generate_website():
       showToast("कैलेंडर इवेंट सहेज लिया गया: " + title);
     }
 
+    function fallbackCopyText(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
     function copyAddress() {
       var addr = "The White Church, 125 Rd, Grand Heritage Ballroom";
-      if (navigator.clipboard) {
+      if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(addr).then(function() {
           showToast("पता कॉपी कर लिया गया: " + addr);
         }, function() {
-          showToast("पता: " + addr);
+          fallbackCopyText(addr);
+          showToast("पता कॉपी कर लिया गया: " + addr);
         });
       } else {
-        showToast("पता: " + addr);
+        fallbackCopyText(addr);
+        showToast("पता कॉपी कर लिया गया: " + addr);
       }
     }
 
+    var toastTimer = null;
     function showToast(msg) {
       var toast = document.getElementById('toastMsg');
       toast.innerText = msg;
       toast.classList.add('show');
-      setTimeout(function() { toast.classList.remove('show'); }, 2800);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2800);
     }
   </script>
 </body>
-</html>'''
+</html>"""
 
-    with open('Wedding Invitation.html', 'w', encoding='utf-8') as f:
+    with open("Wedding Invitation.html", "w", encoding="utf-8") as f:
         f.write(html)
-    print('Generated Wedding Invitation.html successfully')
+    print("Generated Wedding Invitation.html successfully")
 
-    with open('index.html', 'w', encoding='utf-8') as f:
+    with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
-    print('Generated index.html successfully')
+    print("Generated index.html successfully")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     generate_website()
